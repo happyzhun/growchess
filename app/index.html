@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>象棋工坊 - 人机对战 · 复盘分析</title>
+  <link rel="stylesheet" href="css/style.css?v=37">
+</head>
+<body>
+  <!-- 背景音乐（Web Audio API 合成，无需外部文件） -->
+
+  <div class="app">
+    <!-- 左侧面板：游戏信息 -->
+    <div class="side-panel left-panel">
+      <h1 class="game-title">中国象棋</h1>
+      <div class="turn-indicator" id="turnIndicator">
+        <div class="turn-dot red active"></div>
+        <span id="turnText">红方走棋</span>
+      </div>
+      <div class="rank-pill" id="rankPill"></div>
+      <div class="status-message" id="statusMessage"></div>
+
+      <!-- AI 设置 -->
+      <div class="ai-panel">
+        <div class="ai-side-toggles">
+          <label class="ai-toggle-label">
+            <input type="checkbox" id="aiRedToggle">
+            <span>红方AI</span>
+          </label>
+          <label class="ai-toggle-label">
+            <input type="checkbox" id="aiBlackToggle">
+            <span>黑方AI</span>
+          </label>
+        </div>
+        <div class="difficulty-row">
+          <label class="difficulty-label" for="difficultySelect">AI 难度</label>
+          <select id="difficultySelect" class="difficulty-select">
+            <option value="1">入门（内置AI）</option>
+            <option value="2">初级</option>
+            <option value="3" selected>中级</option>
+            <option value="4">高级</option>
+            <option value="5">大师</option>
+          </select>
+        </div>
+        <div class="difficulty-row">
+          <label class="difficulty-label" for="handicapSelect">让子</label>
+          <select id="handicapSelect" class="difficulty-select">
+            <option value="none" selected>不让</option>
+            <option value="ma">AI让单马</option>
+            <option value="ju">AI让单车</option>
+          </select>
+        </div>
+        <div class="ai-thinking" id="aiThinking" style="display:none;">
+          <span class="thinking-dot"></span>
+          <span class="thinking-dot"></span>
+          <span class="thinking-dot"></span>
+          <span id="thinkingText">电脑思考中</span>
+        </div>
+        <label class="ai-toggle-label bgm-toggle-label">
+          <input type="checkbox" id="bgmToggle" checked>
+          <span id="bgmToggleText">背景音乐</span>
+        </label>
+        <div class="profile-title">个人档案</div>
+        <div class="profile-row"><input id="nickInput" class="nick-input" maxlength="10" placeholder="输入昵称"></div>
+        <div class="avatar-picker" id="avatarPicker"></div>
+        <div class="difficulty-row">
+          <label class="difficulty-label" for="skinPSel">棋子皮肤</label>
+          <select id="skinPSel" class="difficulty-select"></select>
+        </div>
+        <div class="difficulty-row">
+          <label class="difficulty-label" for="skinBSel">棋盘皮肤</label>
+          <select id="skinBSel" class="difficulty-select"></select>
+        </div>
+      </div>
+
+      <!-- 移动端面板开关（桌面隐藏） -->
+      <div class="mobile-toggles">
+        <button class="btn btn-secondary" id="sheetSettingsBtn">设置</button>
+        <button class="btn btn-secondary" id="sheetHistoryBtn">棋谱</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="resetBtn">重新开始</button>
+        <button class="btn btn-secondary" id="undoBtn">悔棋</button>
+        <button class="btn btn-secondary" id="resignBtn">认输</button>
+        <button class="btn btn-secondary" id="openReviewBtn" style="display:none;">复盘</button>
+        <button class="btn btn-secondary" id="rotateBtn">旋转棋盘</button>
+      </div>
+      <div class="captured-pieces">
+        <div class="captured-row">
+          <span class="captured-label">红方俘获：</span>
+          <div class="captured-list" id="capturedByRed"></div>
+        </div>
+        <div class="captured-row">
+          <span class="captured-label">黑方俘获：</span>
+          <div class="captured-list" id="capturedByBlack"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中央：棋盘 -->
+    <div class="board-wrapper">
+      <div class="board-container" id="boardContainer">
+        <img class="board-bg" src="images/bg.png" alt="棋盘" id="boardBg"
+             onerror="this.style.display='none'; document.getElementById('boardCanvas').style.display='block'; drawBoard();">
+        <canvas class="board-canvas" id="boardCanvas" style="display:none;"></canvas>
+        <div class="pieces-layer" id="piecesLayer"></div>
+        <div class="moves-layer" id="movesLayer"></div>
+        <div class="click-layer" id="clickLayer"></div>
+      </div>
+    </div>
+
+    <!-- 右侧面板：棋谱 -->
+    <div class="side-panel right-panel">
+      <h2 class="panel-title">棋谱记录</h2>
+      <div class="move-history" id="moveHistory">
+        <div class="empty-history">暂无走棋记录</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 移动端面板遮罩 -->
+  <div class="home-screen" id="homeScreen"></div>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+  <!-- 免责声明滚动字幕 -->
+  <div class="disclaimer-bar">
+    <div class="disclaimer-text">免责声明：本应用仅供学习交流。AI引擎采用开源项目 Pikafish（GPLv3），复盘参考引擎采用 WUKONG（MIT, Maksym Korzh）。素材版权归原作者所有。</div>
+  </div>
+
+  <!-- 游戏结束弹窗 -->
+  <div class="modal-overlay" id="gameOverModal">
+    <div class="modal-content">
+      <h2 class="modal-title" id="gameOverTitle">游戏结束</h2>
+      <p class="modal-text" id="gameOverText"></p>
+      <button class="btn btn-primary" id="modalReviewBtn" style="display:none;">复盘分析</button>
+      <button class="btn btn-secondary" id="modalResetBtn">再来一局</button>
+    </div>
+  </div>
+
+  <!-- 复盘分析面板 -->
+    <!-- 复盘分析面板（总览/逐着/成长 三页签；回看模式不关闭面板） -->
+  <div class="rv-overlay" id="rvOverlay">
+    <div class="rv-header">
+      <button class="btn btn-secondary rv-backlist" id="rvBackList" style="display:none;">&lsaquo; 返回列表</button>
+      <h2 class="rv-title" id="rvTitle">复盘分析</h2>
+      <button class="btn btn-secondary rv-close" id="rvClose">关闭</button>
+    </div>
+    <div class="rv-progress" id="rvProgress" style="display:none;"></div>
+    <div class="rv-tabs" id="rvTabs">
+      <button class="rv-tab active" data-tab="overview">总览</button>
+      <button class="rv-tab" data-tab="moves">逐着</button>
+      <button class="rv-tab" data-tab="growth">成长</button>
+      <button class="rv-tab" data-tab="fun">成就</button>
+    </div>
+    <div class="rv-page rv-page-overview" id="rvPageOverview">
+      <div class="rv-hero" id="rvHero"></div>
+      <div class="rv-chips" id="rvChips"></div>
+      <div class="rv-section-title">形势曲线（正=红优 · 底部圆点：绿最佳 / 紫好棋 / 橙错着 / 红大漏）</div>
+      <canvas id="rvCanvas" class="rv-canvas"></canvas>
+      <div id="rvQuickErr"></div>
+    </div>
+    <div class="rv-page rv-page-moves" id="rvPageMoves" style="display:none">
+      <div class="rv-filters" id="rvFilters">
+        <button class="rv-chip active" data-f="all">全部</button>
+        <button class="rv-chip" data-f="bad">只看问题着</button>
+        <button class="rv-chip" data-f="mine">只看我走的</button>
+      </div>
+      <div class="rv-moves" id="rvMoves"></div>
+    </div>
+    <div class="rv-page rv-page-growth" id="rvPageGrowth" style="display:none">
+      <div id="rvGrowth"></div>
+    </div>
+    <div class="rv-page rv-page-fun" id="rvPageFun" style="display:none">
+      <div id="rvFun"></div>
+    </div>
+    <div class="rv-player" id="rvPlayer">
+      <button class="btn btn-secondary" id="rvPrev">&#9664;</button>
+      <div class="rv-pos"><b id="rvPosLabel"></b><span id="rvPosNote"></span></div>
+      <button class="btn btn-secondary" id="rvNext">&#9654;</button>
+    </div>
+  </div>
+
+  <script src="js/game.js?v=37"></script>
+  <script src="js/fun.js?v=11"></script>
+  <script src="js/review.js?v=12"></script>
+  <script src="js/home.js?v=4"></script>
+  <script>
+    // 注册 Service Worker，缓存引擎文件加速二次访问（原生 APK 内不需要）
+    if ('serviceWorker' in navigator && !location.protocol.startsWith('capacitor')) {
+      navigator.serviceWorker.register('sw.js').catch(function(e) {
+        console.warn('Service Worker 注册失败:', e);
+      });
+    }
+  </script>
+</body>
+</html>

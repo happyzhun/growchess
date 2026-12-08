@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# android build outputs & generated
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+*.apk
+*.aab
+
+# signing — NEVER commit
+keystore.properties
+*.keystore
+*.jks
+
+# misc
+*.log
+.DS_Store
+www/
+
+# local reference clones & dev scratch — not part of the project
+base-check/
+justa-ref/
+*.new.js
+*.new2.js
+review.old.js
+patch_*.py
