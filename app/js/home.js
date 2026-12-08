@@ -114,7 +114,7 @@ window.XQHome = (function () {
       '</div>' +
 
       '<button id="homeStartBtn" class="home-start"><span>开始挑战</span></button>' +
-      '<div class="home-foot">离线象棋 · Pikafish 引擎 · 无广告无内购 · 数据仅存本机</div>' +
+      '<div class="home-foot">无广告 · 无内购 · 数据仅存本机</div>' +
       '</div>';
 
     var home = document.getElementById('homeScreen');

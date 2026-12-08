@@ -303,6 +303,18 @@
 
     html += '<div class="rv-section-title">段位成长曲线</div><canvas id="rvFunCanvas" class="rv-canvas"></canvas><div class="fun-curve-legend">积分曲线：0 → ' + s.pts + '（每局一个点）</div>';
 
+var sgot = 0, qgot = 0;
+    a.patterns.forEach(function (k) { if (k.unlocked) sgot++; if (k.learn && k.learn.quiz) qgot++; });
+    html += '<div class="rv-section-title">武林秘笈 ' + qgot + '/' + a.patterns.length + ' 已通 · 点招式卡即可修炼</div><div class="sec-grid">';
+    a.patterns.forEach(function (k) {
+      var st = (k.learn && k.learn.quiz) ? 'passed' : (k.unlocked ? 'used' : 'idle');
+      html += '<div class="sec-card ' + st + '" data-sec="' + k.id + '">' +
+        '<div class="sec-chip">' + ((k.learn && k.learn.quiz) ? '✓ 已通' : (k.unlocked ? '已使出' : '未使出')) + '</div>' +
+        '<div class="sec-vn">' + k.n + '</div>' +
+        '<div class="sec-tag">' + k.tag + '</div></div>';
+    });
+    html += '</div>';
+
     var got = 0;
     a.badges.forEach(function (b) { if (b.earned) got++; });
     html += '<div class="rv-section-title">徽章 ' + got + '/' + a.badges.length + '</div><div class="fun-badges">';
@@ -310,15 +322,6 @@
       html += '<div class="fun-badge' + (b.earned ? ' on' : '') + '" title="' + b.d + '">' +
         '<div class="fun-bicon">' + (b.earned ? b.icon : '🔒') + '</div>' +
         '<div class="fun-bname">' + b.n + '</div><div class="fun-bdesc">' + b.d + '</div></div>';
-    });
-    html += '</div>';
-
-var pgot = 0;
-    a.patterns.forEach(function (k) { if (k.unlocked) pgot++; });
-    html += '<div class="rv-section-title">招式图鉴 ' + pgot + '/' + a.patterns.length + '（对局中使出来自动收录）</div><div class="fun-skills">';
-    a.patterns.forEach(function (k) {
-      html += '<div class="fun-skill' + (k.unlocked ? ' on' : '') + '">' +
-        '<b>' + (k.unlocked ? k.n : '？？？') + '</b><span>' + (k.unlocked ? k.tag : '尚未使出') + '</span></div>';
     });
     html += '</div>';
 
@@ -356,6 +359,101 @@ var pgot = 0;
         if (!r.ok) XQFun.toast(r.reason); else renderFun();
       });
     });
+    Array.prototype.forEach.call(page.querySelectorAll('[data-sec]'), function (d) {
+      d.addEventListener('click', function () { openSecret(d.getAttribute('data-sec')); });
+    });
+  }
+
+  // ===== 武林秘笈：小盘演示 =====
+  function miniBoard(demo) {
+    var cw = 34, pad = 16, W = pad * 2 + cw * 8, H = pad * 2 + cw * 9;
+    var s = '<svg class="sec-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
+    s += '<rect width="' + W + '" height="' + H + '" fill="#e6c98f" rx="6"/>';
+    var i, x, y;
+    for (i = 0; i < 9; i++) { // 竖线（中间留河界缺口，边线贯通）
+      x = pad + cw * i;
+      if (i === 0 || i === 8) s += '<line x1="' + x + '" y1="' + pad + '" x2="' + x + '" y2="' + (H - pad) + '" stroke="#5a4326"/>';
+      else {
+        s += '<line x1="' + x + '" y1="' + pad + '" x2="' + x + '" y2="' + (pad + cw * 4) + '" stroke="#5a4326"/>';
+        s += '<line x1="' + x + '" y1="' + (pad + cw * 5) + '" x2="' + x + '" y2="' + (H - pad) + '" stroke="#5a4326"/>';
+      }
+    }
+    for (i = 0; i < 10; i++) { y = pad + cw * i; s += '<line x1="' + pad + '" y1="' + y + '" x2="' + (W - pad) + '" y2="' + y + '" stroke="#5a4326"/>'; }
+    s += '<line x1="' + (pad + cw * 3) + '" y1="' + pad + '" x2="' + (pad + cw * 5) + '" y2="' + (pad + cw * 2) + '" stroke="#5a4326"/>';
+    s += '<line x1="' + (pad + cw * 5) + '" y1="' + pad + '" x2="' + (pad + cw * 3) + '" y2="' + (pad + cw * 2) + '" stroke="#5a4326"/>';
+    s += '<line x1="' + (pad + cw * 3) + '" y1="' + (H - pad) + '" x2="' + (pad + cw * 5) + '" y2="' + (H - pad - cw * 2) + '" stroke="#5a4326"/>';
+    s += '<line x1="' + (pad + cw * 5) + '" y1="' + (H - pad) + '" x2="' + (pad + cw * 3) + '" y2="' + (H - pad - cw * 2) + '" stroke="#5a4326"/>';
+    s += '<text x="' + (pad + cw * 2) + '" y="' + (pad + cw * 4.62) + '" font-size="15" fill="#6b5230" font-family="serif">楚　河</text>';
+    s += '<text x="' + (pad + cw * 5) + '" y="' + (pad + cw * 4.62) + '" font-size="15" fill="#6b5230" font-family="serif" text-anchor="end">漢　界</text>';
+    (demo.target || []).forEach(function (t) {
+      s += '<circle cx="' + (pad + cw * t[0]) + '" cy="' + (pad + cw * t[1]) + '" r="15" fill="none" stroke="#c8933f" stroke-width="2.5" stroke-dasharray="4 3"/>';
+    });
+    (demo.pieces || []).forEach(function (pc) {
+      var side = pc[0].charAt(0), ch = pc[0].slice(1);
+      var cx = pad + cw * pc[1], cy = pad + cw * pc[2];
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="14" fill="#f4e6c9" stroke="' + (side === 'r' ? '#b3402f' : '#2b2f38') + '" stroke-width="2.5"/>';
+      s += '<text x="' + cx + '" y="' + (cy + 5) + '" font-size="15" text-anchor="middle" fill="' + (side === 'r' ? '#b3402f' : '#2b2f38') + '" font-weight="700" font-family="serif">' + ch + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  // ===== 武林秘笈：费曼教学卷轴 =====
+  function openSecret(id) {
+    if (!window.XQSecret || !window.XQFun) return;
+    var k = XQSecret.data[id];
+    if (!k) return;
+    var a = XQFun.api(), pat = null;
+    a.patterns.forEach(function (p) { if (p.id === id) pat = p; });
+    var learn = pat && pat.learn;
+    var old = document.getElementById('secretSheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var ov = document.createElement('div');
+    ov.id = 'secretSheet'; ov.className = 'secret-ov';
+    ov.innerHTML = '<div class="secret-sheet">' +
+      '<div class="secret-head"><div><div class="secret-title">' + (pat ? pat.n : id) + '</div>' +
+      '<div class="secret-tagline">' + (pat ? pat.tag : '') + '</div></div>' +
+      '<button class="secret-close" type="button">收起</button></div>' +
+      '<div class="secret-body">' +
+      '<div class="sec-label">一句话原理</div><div class="sec-sub">' + k.sub + '</div>' +
+      '<div class="sec-ana">🥋 ' + k.analogy + '</div>' +
+      (k.demo ? '<div class="sec-mini">' + miniBoard(k.demo) + '<div class="sec-mini-cap">金圈=落点/要点，看子力怎么摆</div></div>' : '') +
+      '<div class="sec-label">三步练成</div><ol class="sec-steps">' +
+      k.steps.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
+      '<div class="sec-label">对手怎么破</div><div class="sec-counter">' + k.counter + '</div>' +
+      '<div class="sec-label">自测（答对 = 通此式）</div>' +
+      '<div class="sec-q">' + k.quiz.q + '</div><div class="sec-opts">' +
+      k.quiz.o.map(function (o, i) { return '<button type="button" class="sec-opt" data-i="' + i + '">' + o + '</button>'; }).join('') +
+      '</div><div class="sec-fb' + (learn && learn.quiz ? ' ok' : '') + '">' + (learn && learn.quiz ? '✓ 已通此式' : '') + '</div>' +
+      '<div class="sec-label">费曼时刻：用你自己的话把这招讲给爸妈或朋友听</div>' +
+      '<textarea class="sec-note" maxlength="200" placeholder="这招其实就是……"> ' + (learn && learn.note ? learn.note : '') + '</textarea>' +
+      '<button type="button" class="sec-note-save">存下我的讲解</button>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+    var fb = ov.querySelector('.sec-fb');
+    Array.prototype.forEach.call(ov.querySelectorAll('.sec-opt'), function (b) {
+      b.addEventListener('click', function () {
+        var idx = parseInt(b.getAttribute('data-i'), 10);
+        if (idx === k.quiz.a) {
+          fb.textContent = '✓ 妙极！你已通此式'; fb.className = 'sec-fb ok';
+          XQFun.markQuiz(id, true); XQFun.toast('通晓「' + (pat ? pat.n : id) + '」');
+          Array.prototype.forEach.call(ov.querySelectorAll('.sec-opt'), function (x) { x.disabled = true; });
+        } else {
+          fb.textContent = '再想想 —— ' + k.analogy; fb.className = 'sec-fb no';
+          XQFun.markQuiz(id, false);
+        }
+      });
+    });
+    ov.querySelector('.sec-note-save').addEventListener('click', function () {
+      XQFun.saveNote(id, ov.querySelector('.sec-note').value);
+      XQFun.toast('讲解已存进本机');
+    });
+    function closeSecret() {
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      if (window.el && el.rvOverlay && el.rvOverlay.classList.contains('show')) renderFun();
+    }
+    ov.querySelector('.secret-close').addEventListener('click', closeSecret);
+    ov.addEventListener('click', function (e) { if (e.target === ov) closeSecret(); });
   }
 
   function drawFunCurve(cv, curve) {

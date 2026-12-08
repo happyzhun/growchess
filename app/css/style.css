@@ -1507,6 +1507,9 @@ body.home-mode { overflow: hidden; }
   top: calc(10px + env(safe-area-inset-top)); width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid rgba(200,163,95,.4); background: rgba(22,17,9,.75); font-size: 18px; display: none; }
 body:not(.home-mode) #homeCornerBtn { display: block; }
+@media (max-width: 600px) {
+  #homeCornerBtn { top: calc(58px + env(safe-area-inset-top)); }
+}
 
 /* ================= 古战场氛围 ================= */
 #battleAmb { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -1608,3 +1611,54 @@ body[data-skin-b="battle"] .amb-glow { display: block; }
 .hpe-btn { flex: 1; padding: 10px 0; border-radius: 10px; font-size: 14px; cursor: pointer;
   background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: inherit; }
 .hpe-btn.primary { background: #e8912d; border-color: #e8912d; color: #1a1206; font-weight: 700; }
+
+
+/* ===== 武林秘笈（费曼教学） ===== */
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}
+.sec-card{position:relative;min-height:118px;border-radius:10px;padding:22px 6px 8px;cursor:pointer;
+  background:linear-gradient(160deg,#f6ecd4,#e9d9b4);border:1px solid #c9b487;
+  box-shadow:0 2px 6px rgba(40,25,5,.18);transition:transform .15s;display:flex;flex-direction:column;align-items:center}
+.sec-card:active{transform:scale(.95)}
+.sec-card::before,.sec-card::after{content:"";position:absolute;left:4px;right:4px;height:5px;border-radius:3px;background:#8a5a2b}
+.sec-card::before{top:2px}.sec-card::after{bottom:2px}
+.sec-card.idle{filter:saturate(.75) brightness(.96)}
+.sec-card.used{border-color:#b3402f}
+.sec-card.passed{background:linear-gradient(160deg,#fdf3d7,#f3dfae);border-color:#c8933f}
+.sec-vn{writing-mode:vertical-rl;font-family:'Noto Serif SC','STSong','SimSun',serif;font-size:17px;font-weight:800;letter-spacing:3px;color:#3a2b16;margin-top:2px}
+.sec-card.used .sec-vn{color:#8c2f22}
+.sec-card.passed .sec-vn{color:#7a5a12}
+.sec-tag{writing-mode:vertical-rl;font-size:10px;color:#7a6748;margin-top:6px;max-height:64px;overflow:hidden}
+.sec-chip{position:absolute;top:8px;right:6px;font-size:9px;padding:2px 5px;border-radius:8px;background:rgba(90,67,38,.16);color:#5a4326}
+.sec-card.used .sec-chip{background:rgba(179,64,47,.14);color:#8c2f22}
+.sec-card.passed .sec-chip{background:rgba(200,147,63,.25);color:#6d5010}
+
+.secret-ov{position:fixed;inset:0;z-index:6000;background:rgba(12,8,4,.72);display:flex;align-items:center;justify-content:center;padding:10px}
+.secret-sheet{width:min(94vw,430px);max-height:92dvh;overflow-y:auto;border-radius:12px;
+  background:linear-gradient(170deg,#f8f0dc,#efe0bd);border:2px solid #8a5a2b;color:#33260f;
+  box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.secret-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px dashed #a88f5f;position:sticky;top:0;background:linear-gradient(170deg,#f8f0dc,#f2e5c6)}
+.secret-title{font-family:'Noto Serif SC','STSong','SimSun',serif;font-size:24px;font-weight:900;letter-spacing:2px;color:#7c2d1e}
+.secret-tagline{font-size:11px;color:#7a6748;margin-top:2px}
+.secret-close{border:1px solid #8a5a2b;background:#8a5a2b;color:#f6ecd4;border-radius:8px;padding:7px 12px;font-size:13px}
+.secret-body{padding:12px 16px 20px}
+.sec-label{margin:16px 0 6px;font-size:12px;font-weight:800;color:#8c2f22;letter-spacing:1px}
+.sec-label::before{content:"◈ ";color:#c8933f}
+.sec-sub{font-size:15px;line-height:1.6;font-weight:600}
+.sec-ana{margin-top:8px;padding:9px 12px;border-left:3px solid #c8933f;background:rgba(200,147,63,.12);border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.55}
+.sec-mini{margin-top:10px;text-align:center}
+.sec-svg{width:min(58vw,240px);height:auto;border-radius:8px;box-shadow:0 3px 10px rgba(40,25,5,.3)}
+.sec-mini-cap{font-size:10px;color:#7a6748;margin-top:4px}
+.sec-steps{margin:0 0 0 20px;padding:0;font-size:14px;line-height:1.7}
+.sec-steps li{margin:4px 0}
+.sec-counter{font-size:13.5px;line-height:1.6;padding:9px 12px;background:rgba(140,47,34,.08);border-radius:8px}
+.sec-q{font-size:14.5px;font-weight:700;margin:6px 0 8px}
+.sec-opts{display:flex;flex-direction:column;gap:7px}
+.sec-opt{text-align:left;padding:10px 12px;border-radius:9px;border:1px solid #b39a68;background:#fbf4e2;font-size:13.5px;color:#33260f}
+.sec-opt:active{background:#f0e2c0}
+.sec-opt:disabled{opacity:.55}
+.sec-fb{min-height:20px;margin-top:8px;font-size:13px;font-weight:700}
+.sec-fb.ok{color:#2e6b2e}
+.sec-fb.no{color:#a33c28}
+.sec-note{width:100%;min-height:70px;margin-top:6px;border-radius:9px;border:1px solid #b39a68;background:#fdf8ea;padding:9px;font-size:13.5px;color:#33260f;resize:vertical;box-sizing:border-box}
+.sec-note-save{margin-top:8px;padding:9px 14px;border-radius:9px;border:none;background:#7c2d1e;color:#f6ecd4;font-size:13.5px;font-weight:700}
+@media (max-width:380px){.sec-grid{grid-template-columns:repeat(3,1fr);gap:6px}.sec-vn{font-size:15px;letter-spacing:2px}}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>成长象棋 GrowChess · 复盘成长 · 无广告</title>
-  <link rel="stylesheet" href="css/style.css?v=38">
+  <link rel="stylesheet" href="css/style.css?v=40">
 </head>
 <body>
   <!-- 背景音乐（Web Audio API 合成，无需外部文件） -->
@@ -125,7 +125,7 @@
   <div class="sheet-backdrop" id="sheetBackdrop"></div>
 
   <!-- 免责声明滚动字幕 -->
-  <div class="disclaimer-bar">
+  <div class="disclaimer-bar" style="display:none;">
     <div class="disclaimer-text">免责声明：本应用仅供学习交流。AI引擎采用开源项目 Pikafish（GPLv3），复盘参考引擎采用 WUKONG（MIT, Maksym Korzh）。素材版权归原作者所有。</div>
   </div>
 
@@ -183,9 +183,10 @@
   </div>
 
   <script src="js/game.js?v=37"></script>
-  <script src="js/fun.js?v=12"></script>
-  <script src="js/review.js?v=13"></script>
-  <script src="js/home.js?v=6"></script>
+  <script src="js/fun.js?v=13"></script>
+  <script src="js/secret.js?v=1"></script>
+  <script src="js/review.js?v=14"></script>
+  <script src="js/home.js?v=7"></script>
   <script>
     // 注册 Service Worker，缓存引擎文件加速二次访问（原生 APK 内不需要）
     if ('serviceWorker' in navigator && !location.protocol.startsWith('capacitor')) {

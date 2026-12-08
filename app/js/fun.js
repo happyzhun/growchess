@@ -59,7 +59,7 @@ window.XQFun = (function () {
       games: 0, wins: 0, losses: 0,
       caps: 0, capByType: {}, checks: 0,
       bestGameCaps: 0, curGameCaps: 0,
-      badges: {}, patternBook: {},
+      badges: {}, patternBook: {}, patternLearn: {},
       rankIdx: 0, maxRankIdx: 0,
       skinP: 'classic', skinB: 'classic',
       profile: { name: '小棋手', avatar: '🦊' },
@@ -76,6 +76,7 @@ window.XQFun = (function () {
         var d = defaultState();
         for (var k in d) if (s[k] === undefined) s[k] = d[k];
         if (!s.profile) s.profile = { name: '小棋手', avatar: '🦊' };
+        if (!s.patternLearn) s.patternLearn = {};
         return s;
       }
     } catch (e) {}
@@ -794,6 +795,22 @@ window.XQFun = (function () {
     return { ok: true, name: S.profile.name, avatar: S.profile.avatar };
   }
 
+  // 秘笈学习进度
+  function markQuiz(id, ok) {
+    if (!PATTERN_META.some(function (k) { return k.id === id; })) return;
+    var L = S.patternLearn[id] || (S.patternLearn[id] = {});
+    L.read = 1;
+    if (ok) { L.quiz = 1; L.ts = Date.now(); }
+    save();
+  }
+  function saveNote(id, txt) {
+    if (!PATTERN_META.some(function (k) { return k.id === id; })) return;
+    var L = S.patternLearn[id] || (S.patternLearn[id] = {});
+    L.read = 1;
+    L.note = String(txt || '').slice(0, 200);
+    save();
+  }
+
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -858,7 +875,7 @@ window.XQFun = (function () {
       skinsP: SKIN_P.map(function (k) { return { id: k.id, n: k.n, req: k.req, unlocked: skinUnlocked(SKIN_P, k.id) }; }),
       skinsB: SKIN_B.map(function (k) { return { id: k.id, n: k.n, req: k.req, unlocked: skinUnlocked(SKIN_B, k.id) }; }),
       avatars: AVATARS,
-      patterns: PATTERN_META.map(function (k) { return { id: k.id, n: k.n, tag: k.tag, unlocked: !!S.patternBook[k.id] }; }),
+      patterns: PATTERN_META.map(function (k) { return { id: k.id, n: k.n, tag: k.tag, unlocked: !!S.patternBook[k.id], learn: S.patternLearn[k.id] || null }; }),
       curP: document.body.dataset.skinP, curB: document.body.dataset.skinB,
       setSkin: setSkin,
       saveProfile: saveProfile,
@@ -881,6 +898,8 @@ window.XQFun = (function () {
     playMateFx: playMateFx,
     setSkin: setSkin,
     saveProfile: saveProfile,
+    markQuiz: markQuiz,
+    saveNote: saveNote,
     api: api,
     toast: toast,
     refreshUI: function () { applySkins(); updateRankPill(); syncSelects(); bindProfileUI(); }
