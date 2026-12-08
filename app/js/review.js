@@ -856,12 +856,21 @@ var pgot = 0;
   }
 
   function stop() {
+    var backHome = !!window.__funBackHome;
+    window.__funBackHome = false;
     el.rvOverlay.classList.remove('show');
     current = null;
     restoreBoard();
+    if (backHome && window.XQHome) window.XQHome.show();
   }
 
-  global.XQReview = { start: start, smartOpen: smartOpen };
+  // 直达成就页（招式图鉴/徽章/皮肤）——首页与移动端顶栏入口
+  function openFun() {
+    openOverlay();
+    showTab('fun');
+  }
+
+  global.XQReview = { start: start, smartOpen: smartOpen, openFun: openFun };
 
   document.addEventListener('DOMContentLoaded', function () {
     bindDom();

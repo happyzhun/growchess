@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>象棋工坊 - 人机对战 · 复盘分析</title>
-  <link rel="stylesheet" href="css/style.css?v=37">
+  <link rel="stylesheet" href="css/style.css?v=38">
 </head>
 <body>
   <!-- 背景音乐（Web Audio API 合成，无需外部文件） -->
@@ -75,6 +75,7 @@
 
       <!-- 移动端面板开关（桌面隐藏） -->
       <div class="mobile-toggles">
+        <button class="btn btn-secondary" id="sheetFunBtn">成就</button>
         <button class="btn btn-secondary" id="sheetSettingsBtn">设置</button>
         <button class="btn btn-secondary" id="sheetHistoryBtn">棋谱</button>
       </div>
@@ -182,9 +183,9 @@
   </div>
 
   <script src="js/game.js?v=37"></script>
-  <script src="js/fun.js?v=11"></script>
-  <script src="js/review.js?v=12"></script>
-  <script src="js/home.js?v=4"></script>
+  <script src="js/fun.js?v=12"></script>
+  <script src="js/review.js?v=13"></script>
+  <script src="js/home.js?v=5"></script>
   <script>
     // 注册 Service Worker，缓存引擎文件加速二次访问（原生 APK 内不需要）
     if ('serviceWorker' in navigator && !location.protocol.startsWith('capacitor')) {

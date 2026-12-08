@@ -2766,6 +2766,14 @@ function bindEvents() {
     el.sheetHistoryBtn.addEventListener('click', function () { toggleSheet('sheet-history'); playSound('click'); });
     el.sheetBackdrop.addEventListener('click', closeSheets);
   }
+  var funSheetBtn = document.getElementById('sheetFunBtn');
+  if (funSheetBtn) {
+    funSheetBtn.addEventListener('click', function () {
+      closeSheets();
+      if (window.XQReview) XQReview.openFun();
+      playSound('click');
+    });
+  }
 
   // 红方AI开关
   el.aiRedToggle.addEventListener('change', () => {

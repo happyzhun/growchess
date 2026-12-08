@@ -781,6 +781,18 @@ window.XQFun = (function () {
       b.classList.toggle('on', b.getAttribute('data-av') === S.profile.avatar);
     });
   }
+  // 供主页等外部界面保存档案
+  function saveProfile(name, av) {
+    if (av && AVATARS.indexOf(av) >= 0) S.profile.avatar = av;
+    if (name != null) {
+      var v = String(name).trim().slice(0, 10);
+      S.profile.name = v || S.profile.name;
+    }
+    save(); updateRankPill(); markAvatar();
+    var nick = document.getElementById('nickInput');
+    if (nick) nick.value = S.profile.name;
+    return { ok: true, name: S.profile.name, avatar: S.profile.avatar };
+  }
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -849,6 +861,7 @@ window.XQFun = (function () {
       patterns: PATTERN_META.map(function (k) { return { id: k.id, n: k.n, tag: k.tag, unlocked: !!S.patternBook[k.id] }; }),
       curP: document.body.dataset.skinP, curB: document.body.dataset.skinB,
       setSkin: setSkin,
+      saveProfile: saveProfile,
       toast: toast
     };
   }
@@ -867,6 +880,7 @@ window.XQFun = (function () {
     onNewGame: onNewGame,
     playMateFx: playMateFx,
     setSkin: setSkin,
+    saveProfile: saveProfile,
     api: api,
     toast: toast,
     refreshUI: function () { applySkins(); updateRankPill(); syncSelects(); bindProfileUI(); }

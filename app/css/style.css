@@ -898,7 +898,7 @@ body {
   .turn-indicator {
     position: fixed; top: 0; left: 0; right: 0; z-index: 60;
     margin: 0; border-radius: 0;
-    padding: calc(10px + env(safe-area-inset-top)) 160px 10px 14px;
+    padding: calc(10px + env(safe-area-inset-top)) 225px 10px 14px;
     background: rgba(12, 15, 28, 0.94);
     border-bottom: 1px solid rgba(255,255,255,.08);
     font-size: 15px;
@@ -1590,3 +1590,21 @@ body[data-skin-b="battle"] .amb-glow { display: block; }
   .amb-flag.red { left: -2.5%; }
   .amb-flag.black { right: -2.5%; }
 }
+
+/* ---- 首页档案编辑 & 成就入口 ---- */
+.home-me { cursor: pointer; }
+.home-collect { cursor: pointer; }
+.home-collect-hint { text-align: center; font-size: 12px; opacity: .65; margin: 6px 0 2px; }
+.home-prof-edit { margin: 10px 0; padding: 12px 14px; border-radius: 12px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+.hpe-label { font-size: 12px; opacity: .7; margin: 6px 0 4px; }
+.hpe-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.hpe-av { font-size: 26px; padding: 6px 0; border-radius: 10px; border: 2px solid transparent;
+  background: rgba(255,255,255,.05); cursor: pointer; min-height: 44px; }
+.hpe-av.on { border-color: #e8912d; background: rgba(232,145,45,.18); }
+.hpe-input { width: 100%; margin-top: 2px; padding: 10px 12px; border-radius: 10px;
+  background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); color: inherit; font-size: 15px; }
+.hpe-btns { display: flex; gap: 8px; margin-top: 10px; }
+.hpe-btn { flex: 1; padding: 10px 0; border-radius: 10px; font-size: 14px; cursor: pointer;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: inherit; }
+.hpe-btn.primary { background: #e8912d; border-color: #e8912d; color: #1a1206; font-weight: 700; }

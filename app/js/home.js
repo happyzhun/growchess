@@ -69,6 +69,17 @@ window.XQHome = (function () {
       '<div class="home-pts"><b>' + S.pts + '</b><span>积分</span></div>' +
       '</div>' +
 
+      '<div class="home-prof-edit" id="homeProfEdit" style="display:none;">' +
+      '<div class="hpe-label">选择头像</div><div class="hpe-grid">' +
+      a.avatars.map(function (av) {
+        return '<button type="button" class="hpe-av' + (av === S.profile.avatar ? ' on' : '') + '" data-av="' + av + '">' + av + '</button>';
+      }).join('') + '</div>' +
+      '<div class="hpe-label">昵称</div>' +
+      '<input id="hpeNick" class="hpe-input" maxlength="10" value="' + esc(S.profile.name || '小棋手') + '">' +
+      '<div class="hpe-btns"><button type="button" id="hpeSave" class="hpe-btn primary">保存</button>' +
+      '<button type="button" id="hpeCancel" class="hpe-btn">取消</button></div>' +
+      '</div>' +
+
       '<div class="home-xp">' +
       '<div class="home-xp-top"><span>经验值</span><span>' +
       (ri >= a.ranks.length - 1 ? '已达最高段位' : S.pts + ' / ' + xpMax + ' · 距「' + next.n + '」还需 ' + Math.max(0, xpMax - S.pts) + ' 分') +
@@ -92,6 +103,7 @@ window.XQHome = (function () {
       bar('皮肤收藏', skinsHave, skinsTotal) +
       bar('徽章', badgeHave, a.badges.length) +
       '</div>' +
+      '<div class="home-collect-hint">👆 点击收集条查看成就 · 招式图鉴 · 徽章 · 点头像卡换头像</div>' +
 
       '<div class="home-setup">' +
       '<div class="home-setup-label">对手难度</div><div class="home-diffs">' + diffBtns + '</div>' +
@@ -116,6 +128,31 @@ window.XQHome = (function () {
         home.querySelectorAll('.home-diff').forEach(function (x) { x.classList.remove('on'); });
         b.classList.add('on');
       });
+    });
+
+    // 档案卡 → 头像/昵称编辑
+    var pe = document.getElementById('homeProfEdit');
+    home.querySelector('.home-me').addEventListener('click', function () {
+      pe.style.display = (pe.style.display === 'none') ? 'block' : 'none';
+    });
+    home.querySelectorAll('.hpe-av').forEach(function (b) {
+      b.addEventListener('click', function () {
+        home.querySelectorAll('.hpe-av').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+      });
+    });
+    document.getElementById('hpeSave').addEventListener('click', function () {
+      var sel = home.querySelector('.hpe-av.on');
+      try { XQFun.saveProfile(document.getElementById('hpeNick').value, sel && sel.getAttribute('data-av')); } catch (e) {}
+      render();
+    });
+    document.getElementById('hpeCancel').addEventListener('click', function () { pe.style.display = 'none'; });
+
+    // 收集条 → 成就页（图鉴/徽章/皮肤）
+    home.querySelector('.home-collect').addEventListener('click', function () {
+      window.__funBackHome = true;
+      hide();
+      if (window.XQReview) XQReview.openFun();
     });
 
     // 开始挑战：写入难度/让子 → 新对局 → 漫画冲击
