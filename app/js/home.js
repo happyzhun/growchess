@@ -84,7 +84,7 @@ window.XQHome = (function () {
       '<div class="home-xp-top"><span>经验值</span><span>' +
       (ri >= a.ranks.length - 1 ? '已达最高段位' : S.pts + ' / ' + xpMax + ' · 距「' + next.n + '」还需 ' + Math.max(0, xpMax - S.pts) + ' 分') +
       '</span></div>' +
-      '<div class="home-xpbar"><i style="width:' + pct + '%;background:' + rankObj.c + '"></i></div>' +
+      '<div class="home-xpbar"><i style="width:' + pct + '%;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 6px,transparent 6px 12px),linear-gradient(90deg,#d99e2e,#ffd67a)"></i></div>' +
       '</div>' +
 
       '<div class="home-stats">' +
@@ -96,15 +96,6 @@ window.XQHome = (function () {
       statTile(db.recAvg || db.avg, '近期精度') +
       '</div>' +
 
-      '<canvas id="homeCurve" class="home-canvas" width="640" height="150"></canvas>' +
-
-      '<div class="home-collect">' +
-      bar('招式图鉴', patHave, a.patterns.length) +
-      bar('皮肤收藏', skinsHave, skinsTotal) +
-      bar('徽章', badgeHave, a.badges.length) +
-      '</div>' +
-      '<div class="home-collect-hint">👆 点击收集条查看成就 · 招式图鉴 · 徽章 · 点头像卡换头像</div>' +
-
       '<div class="home-setup">' +
       '<div class="home-setup-label">对手难度</div><div class="home-diffs">' + diffBtns + '</div>' +
       '<div class="home-setup-row"><span>让子</span>' +
@@ -112,6 +103,15 @@ window.XQHome = (function () {
       '<option value="none">不让</option><option value="ma">AI让单马</option><option value="ju">AI让单车</option>' +
       '</select></div>' +
       '</div>' +
+
+      '<canvas id="homeCurve" class="home-canvas" width="640" height="150"></canvas>' +
+
+      '<div class="home-collect">' +
+      bar('招式图鉴', patHave, a.patterns.length) +
+      bar('皮肤收藏', skinsHave, skinsTotal) +
+      bar('徽章', badgeHave, a.badges.length) +
+      '</div>' +
+      '<div class="home-collect-hint">点收集卡进秘笈 · 点头像卡换头像</div>' +
 
       '<button id="homeStartBtn" class="home-start"><span>开始挑战</span></button>' +
       '<div class="home-foot">无广告 · 无内购 · 数据仅存本机</div>' +

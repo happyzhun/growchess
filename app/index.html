@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>成长象棋 GrowChess · 复盘成长 · 无广告</title>
-  <link rel="stylesheet" href="css/style.css?v=40">
+  <link rel="stylesheet" href="css/style.css?v=43">
 </head>
 <body>
   <!-- 背景音乐（Web Audio API 合成，无需外部文件） -->
@@ -75,17 +75,17 @@
 
       <!-- 移动端面板开关（桌面隐藏） -->
       <div class="mobile-toggles">
-        <button class="btn btn-secondary" id="sheetFunBtn">成就</button>
-        <button class="btn btn-secondary" id="sheetSettingsBtn">设置</button>
-        <button class="btn btn-secondary" id="sheetHistoryBtn">棋谱</button>
+        <button class="btn btn-secondary" id="sheetFunBtn">🏆成就</button>
+        <button class="btn btn-secondary" id="sheetSettingsBtn">⚙️设置</button>
+        <button class="btn btn-secondary" id="sheetHistoryBtn">📜棋谱</button>
       </div>
 
       <div class="controls">
-        <button class="btn btn-primary" id="resetBtn">重新开始</button>
-        <button class="btn btn-secondary" id="undoBtn">悔棋</button>
-        <button class="btn btn-secondary" id="resignBtn">认输</button>
-        <button class="btn btn-secondary" id="openReviewBtn" style="display:none;">复盘</button>
-        <button class="btn btn-secondary" id="rotateBtn">旋转棋盘</button>
+        <button class="btn btn-primary" id="resetBtn">↺重开</button>
+        <button class="btn btn-secondary" id="undoBtn">⤺悔棋</button>
+        <button class="btn btn-secondary" id="resignBtn">🏳️认输</button>
+        <button class="btn btn-secondary" id="openReviewBtn" style="display:none;">🔍复盘</button>
+        <button class="btn btn-secondary" id="rotateBtn">⟳棋盘</button>
       </div>
       <div class="captured-pieces">
         <div class="captured-row">
@@ -143,9 +143,9 @@
     <!-- 复盘分析面板（总览/逐着/成长 三页签；回看模式不关闭面板） -->
   <div class="rv-overlay" id="rvOverlay">
     <div class="rv-header">
-      <button class="btn btn-secondary rv-backlist" id="rvBackList" style="display:none;">&lsaquo; 返回列表</button>
+      <button class="btn btn-secondary rv-backlist" id="rvBackList" style="display:none;">‹ 列表</button>
       <h2 class="rv-title" id="rvTitle">复盘分析</h2>
-      <button class="btn btn-secondary rv-close" id="rvClose">关闭</button>
+      <button class="btn btn-secondary rv-close" id="rvClose">✕</button>
     </div>
     <div class="rv-progress" id="rvProgress" style="display:none;"></div>
     <div class="rv-tabs" id="rvTabs">
@@ -185,8 +185,8 @@
   <script src="js/game.js?v=37"></script>
   <script src="js/fun.js?v=13"></script>
   <script src="js/secret.js?v=1"></script>
-  <script src="js/review.js?v=14"></script>
-  <script src="js/home.js?v=7"></script>
+  <script src="js/review.js?v=15"></script>
+  <script src="js/home.js?v=8"></script>
   <script>
     // 注册 Service Worker，缓存引擎文件加速二次访问（原生 APK 内不需要）
     if ('serviceWorker' in navigator && !location.protocol.startsWith('capacitor')) {
