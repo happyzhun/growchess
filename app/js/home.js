@@ -59,7 +59,7 @@ window.XQHome = (function () {
     var html =
       '<div class="home-manga"></div>' +
       '<div class="home-inner">' +
-      '<div class="home-logo"><b>象棋工坊</b><span>古战场 · 招式觉醒</span></div>' +
+      '<div class="home-logo"><b>成长象棋</b><span>每一局，都在变强</span></div>' +
 
       '<div class="home-me">' +
       '<div class="home-av">' + esc(S.profile.avatar) + '</div>' +
@@ -114,7 +114,7 @@ window.XQHome = (function () {
       '</div>' +
 
       '<button id="homeStartBtn" class="home-start"><span>开始挑战</span></button>' +
-      '<div class="home-foot">离线象棋 · Pikafish 引擎 · 数据仅存本机</div>' +
+      '<div class="home-foot">离线象棋 · Pikafish 引擎 · 无广告无内购 · 数据仅存本机</div>' +
       '</div>';
 
     var home = document.getElementById('homeScreen');
